@@ -385,6 +385,8 @@ a.pill:hover { color: var(--accent); border-color: var(--accent-dim); background
 #site-footer > div { flex-wrap: wrap; gap: 8px 24px; }
 #site-footer p { font-family: var(--mono); font-size: 11px !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 #site-footer a { color: var(--data); }
+#site-footer .site-version { margin: 8px 0 0; }
+#site-footer .site-version a { color: var(--muted); }
 #site-footer a:hover { color: var(--accent); }
 #search-modal { background: var(--panel) !important; border-color: var(--border) !important; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
 #search-query { font-family: var(--font); font-size: 16px; color: var(--text); border-radius: 4px; border-color: var(--border); }

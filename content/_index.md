@@ -14,5 +14,5 @@ recent_project:
 ---
 
 Hi! 👋 I'm **Tars**.
-Welcome to my cycling and tech education site — where I share insights, videos, and training ideas to help you be Tech Nerd like me.
+Welcome to my cycling and tech education site — where I share insights, videos, and training ideas to help you be a Tech Nerd like me.
 

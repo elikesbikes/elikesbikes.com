@@ -2,6 +2,8 @@
 # Look: Interstellar console theme (dark only). Scheme in assets/css/schemes/interstellar.css,
 # everything else in assets/css/custom.css.
 colorScheme = "interstellar"
+# Site version (semver). Every push gets a new one plus a CHANGELOG.md entry; shown in the footer.
+siteVersion = "1.1.0"
 defaultAppearance = "dark"
 autoSwitchAppearance = false
 enableSearch = true

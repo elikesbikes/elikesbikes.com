@@ -1,3 +1,5 @@
+{{/* Site version (params.toml, siteVersion), linked to the changelog. */}}
+{{ with site.Params.siteVersion }}<p class="site-version"><a href="https://github.com/elikesbikes/elikesbikes.com/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What changed">v{{ . }}</a></p>{{ end }}
 {{/* Marks the nav link(s) of the current section with aria-current so custom.css can show
      where you are. Blowfish's header has no active state. No script, no marker: nothing breaks. */}}
 <script>

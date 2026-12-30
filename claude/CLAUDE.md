@@ -1,7 +1,7 @@
 # CLAUDE.md — elikesbikes.com
 
 Project context and conventions for AI-assisted development on this site.
-Revision: 2026-12-29 (cinematic redesign inside the Interstellar theme; see Revision history at the end). Previous: 2026-11-18 (elegance pass).
+Revision: 2026-12-29 (site version, changelog and issue rules). What changed on the site: `CHANGELOG.md`.
 
 ---
 
@@ -84,7 +84,7 @@ config/_default/
   hugo.toml             outputs (home JSON for search), taxonomies, related
   languages.en.toml     author name/headline/bio/links — single source for the headline
   menus.en.toml         Videos · Resources (Homelab, Tutorials, Linux Dotfiles) · Tags · About
-  params.toml           Blowfish params (scheme, appearance, search, header, footer)
+  params.toml           siteVersion + Blowfish params (scheme, appearance, search, header, footer)
 
 assets/
   css/custom.css, css/schemes/interstellar.css
@@ -121,7 +121,7 @@ layouts/
     repo-row.html       One repo as a wide row (home + /resources/)
     social-links.html   Renders data/social.yaml ("chips" or "cards" variant)
     headline.html       Author headline split on " · " into spans: one line on wide screens, one phrase per line on phones
-    extend-footer.html  Marks the current section in the nav (aria-current)
+    extend-footer.html  Version link in the footer; marks the current section in the nav (aria-current)
     brand-icon.html     Inlines assets/icons/<name>.svg with optional color/size
     profile-image.html  Processed avatar (Fill, webp, 1x/2x)
     favicons.html       Favicon override (Blowfish checks for this partial first)
@@ -181,31 +181,33 @@ watcher only follows directories that existed at startup.
 
 ---
 
-## Known Gaps / Backlog
+## Version and issues (owner rule 2026-12-29)
 
-- No Open Graph image yet (`static/images/cover.jpg` referenced historically but missing).
-- `public/` is tracked in git from the old setup; the CSS bundles and processed images are now
-  ignored, the rest could be `git rm --cached` (confirmed 2026-10-25: Cloudflare builds from source).
-- Mobile layout verified in headless Chromium at 390, 500, 700, 820 and 900px (2026-11-18), not on a real
-  phone; Safari and Firefox not checked.
-- Local builds log `WARN Module "github.com/nunocoracao/blowfish/v2" is not compatible with this Hugo
-  version: 0.141.0/0.150.0 extended`: Blowfish v2.90.0 names Hugo 0.150.0 as its newest and the local binary
-  is 0.151.0. Blowfish v2.91.0 names 0.151.0 (its `config.toml`), untested here. In the Findings Backlog.
-- **Production is not built by the Hugo that `build.sh` downloads.** The live home page carries
-  `<meta name=generator content="Hugo 0.147.7">` (checked 2026-11-18, after d1c5f23); a local build of the
-  same commit says 0.151.0. So every "Hugo 0.151.0" in this file describes the local binary and the
-  download, not what builds the live site. Seen effect: the live stylesheet is less minified (132,905 vs
-  114,034 bytes); the pages render the same. Cause not confirmed (likely the build image's own `hugo` is
-  found before the downloaded one). Whether the Cloudflare log shows the Blowfish warning was not read.
-  In the Findings Backlog.
+**Every push gets a version.** One number, `siteVersion` in `config/_default/params.toml` (semver), shown in the
+footer and in `<meta name="site-version">`. In the same commit as the change:
+
+1. Bump `siteVersion`: something a visitor can see or use is new → minor; fixes, text corrections, new videos
+   synced from YouTube, docs → patch; a redesign → major.
+2. Add the entry at the top of `CHANGELOG.md` (what changed, issue numbers, what was tested and what wasn't).
+3. After the deploy: `curl -s https://elikesbikes.com/ | grep -o 'site-version[^>]*'` must show the new number.
+
+The hooks push every edit to a file here, so a bump made in a separate edit is a separate deploy: work in the
+scratch copy and land everything once.
+
+**Every bug and every wanted change is a GitLab issue** in `ecloaiza/elikesbikes.com`, never a list in this file
+or in the vault:
+
+- `~/scripts/gitlab/issue open elikesbikes.com "title" --body "..."` (add `--feature` for something to build,
+  `--owner-action` when only the owner can do the next step). Body: date found, host, what is wrong or wanted, evidence.
+- Fixed right away still gets an issue. Put `Closes #N` in the commit message; the push to GitLab closes it.
+- Found along the way and not part of the job: open it, don't fix it.
+- `~/scripts/gitlab/issue list elikesbikes.com` shows what is open.
+
+Two open issues change how to read this file: production is built by Hugo 0.147.7, not the 0.151.0 that
+`build.sh` downloads (#3), and local builds log one Blowfish/Hugo version warning (#4).
 
 ---
 
 ## Revision history
 
-| Date | Commit | Change |
-|---|---|---|
-| 2026-10-25 | b825b35 | Interstellar restyle; repo moved to `~/devops/projects`; GitLab mirror. |
-| 2026-11-09 | b4bc5e3 | `static/mcc/avatars`: MCC Discord post pictures. |
-| 2026-11-18 | d1c5f23 | Elegance pass, theme unchanged: glow layer without seams, header on the content column, current section marked in the nav, section labels with a rule, home project card with the picture beside the words and the n8n picture redrawn in the palette (its labels no longer overlap the icons), about page with a label column and a single row of social tiles, headline that wraps by phrase, video cards with tags on one line across a row, amber search focus, own 404 page, entrance motion. Tested: local production build with Hugo 0.151.0 (61 pages, the one Blowfish warning); headless Chromium screenshots of every page type at 1440px plus 390-900px; dropdown, search, phone menu, card hover, scrolled header; no horizontal scroll and no script errors; after the deploy, the live pages, stylesheet, 404 page and MCC pictures. Not tested: real phones, Safari, Firefox. |
-| 2026-12-29 | f81ecee + follow-up | Cinematic redesign, palette and fonts unchanged: accretion-disk hero, large type, 72rem column, video posters, repo rows (new on home), About photo banner, frameless video cards; header/content misalignment between 768 and 852px fixed (Blowfish's `md` is 853px, not 768px). Tested: local production build with Hugo 0.151.0 (61 pages, the one Blowfish warning); headless Chromium at 390, 820, 900, 1440 and 2200px, no horizontal scroll, no script errors from the site's code; hero at 60 fps on tars; disk scales with the window (170-264px core) so it stays off the words; reduced motion; phone menu. Not tested: real phones, Safari, Firefox. |
+Moved to `CHANGELOG.md` in the repo root on 2026-12-29.
