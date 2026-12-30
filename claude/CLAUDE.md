@@ -1,7 +1,7 @@
 # CLAUDE.md — elikesbikes.com
 
 Project context and conventions for AI-assisted development on this site.
-Revision: 2026-11-18 (elegance pass inside the Interstellar theme; see Revision history at the end). Previous: 2026-11-09 (static/mcc/avatars: MCC Discord post pictures).
+Revision: 2026-12-29 (cinematic redesign inside the Interstellar theme; see Revision history at the end). Previous: 2026-11-18 (elegance pass).
 
 ---
 
@@ -45,6 +45,13 @@ The site uses the owner's "Interstellar" theme, shared with MCC/Cooper. Never in
 - Wordmark `ELIKESBIKES` in amber mono with glow (site title, styled by CSS).
 - Faint amber/blue radial glows (a fixed, viewport-sized `body::before` layer, so they never show the edge
   of Blowfish's 1280px column); blurred fixed header; cards lift + amber border and glow on hover.
+- Layout since 2026-12-29: content column 72rem on screens from 1280px (header included); big tight Inter
+  for names and page titles (optical size axis loaded); section titles are sentence-case `h2`s
+  (`.section-title`, optional mono link on the right). Amber-dash labels (`.section-head`) stay on About.
+- Signature, home only: the profile photo is the core of a turning accretion disk (`assets/js/orbit.js`, two
+  canvases). `TILT`/`FLAT` and the inner radius (`1.58`) are set so the near side crosses the chin, not the
+  face. Still frame under reduced motion; stops off screen and in hidden tabs; without the script the photo
+  keeps its CSS ring and glow. Keep this effect on the home page only.
 - Details added 2026-11-18, all in `custom.css`: the header sits on the same column as the page content at
   every width; the current section is underlined in the nav; section labels are an amber dash, the label
   and a hairline that fades out; the rule under a page title starts with a short amber segment; page
@@ -58,10 +65,11 @@ Where it lives:
 | `assets/css/custom.css` | Everything else: tokens, fonts, Blowfish overrides, all component classes |
 | `layouts/partials/extend-head.html` | Google Fonts (Inter, IBM Plex Mono), theme-color, forces `dark` class |
 | `layouts/partials/extend-footer.html` | Tiny script: sets `aria-current` on the nav links of the current section (Blowfish renders no active state) |
+| `assets/js/orbit.js` | Home hero canvas (loaded only by `layouts/index.html`, minified + fingerprinted) |
 | `config/_default/params.toml` | `colorScheme = "interstellar"`, `defaultAppearance = "dark"`, switcher off |
 
 **No inline styles in layouts.** Use the classes in `custom.css` (`.page`, `.page-head`, `.card`,
-`.card-title`, `.pill`, `.btn`, `.btn-row`, `.section-head`, `.mono`, `.when`, grids `.grid-videos` etc.).
+`.card-title`, `.pill`, `.btn`, `.btn-row`, `.section-head`, `.mono`, `.when`, `.section-title`, `.poster`, `.repo-row`, grids `.grid-videos`, `.grid-posters` etc.).
 Helper tokens next to the theme colors: `--prose` (body copy), `--hairline` (dividers inside a surface),
 `--glow` (accent as `r, g, b` for `rgba()`), `--ease-out`. Blowfish's utilities are in `@layer utilities`,
 so plain rules in `custom.css` already win; add `!important` only where Blowfish uses it too.
@@ -95,19 +103,22 @@ content/
   search/_index.md      layout: "search" (required by Blowfish search)
 
 layouts/
-  index.html            Home: hero (avatar, name, headline, stats), bio, social chips, recent project
-                        (picture beside the words; stacked under 820px), latest 3 videos
+  index.html            Home: hero (words left, photo in the turning disk right; stacked under 820px),
+                        latest 3 videos as posters, recent project, repo rows
   404.html              "Page not found" in the site's look (Cloudflare serves it: wrangler.toml not_found_handling)
   videos/list.html      Header + video grid
   videos/single.html    Embedded player (youtube-nocookie), tags link to /tags/
   repo/list.html        Repo header, tech pills, GitHub button, folder grid
-  resources/list.html   Repo cards
-  about/list.html       Hero + bio sections (label column beside the text) + social tiles
+  resources/list.html   Repo rows
+  about/list.html       Full-bleed photo banner (same profile.jpg, wide) + bio sections + social tiles
   _default/list.html    Generic list (rows)
   _default/terms.html   /tags/ as pill cloud with counts
   _default/term.html    /tags/<tag>/ reuses the video grid
   partials/
-    video-card.html     One video card (maxresdefault thumb with hqdefault fallback)
+    video-thumb.html    YouTube thumbnail (maxresdefault, hqdefault fallback) + play button; used by the two below
+    video-card.html     One video card (/videos/, /tags/<tag>/)
+    video-poster.html   One tall video poster (home)
+    repo-row.html       One repo as a wide row (home + /resources/)
     social-links.html   Renders data/social.yaml ("chips" or "cards" variant)
     headline.html       Author headline split on " · " into spans: one line on wide screens, one phrase per line on phones
     extend-footer.html  Marks the current section in the nav (aria-current)
@@ -197,3 +208,4 @@ watcher only follows directories that existed at startup.
 | 2026-10-25 | b825b35 | Interstellar restyle; repo moved to `~/devops/projects`; GitLab mirror. |
 | 2026-11-09 | b4bc5e3 | `static/mcc/avatars`: MCC Discord post pictures. |
 | 2026-11-18 | d1c5f23 | Elegance pass, theme unchanged: glow layer without seams, header on the content column, current section marked in the nav, section labels with a rule, home project card with the picture beside the words and the n8n picture redrawn in the palette (its labels no longer overlap the icons), about page with a label column and a single row of social tiles, headline that wraps by phrase, video cards with tags on one line across a row, amber search focus, own 404 page, entrance motion. Tested: local production build with Hugo 0.151.0 (61 pages, the one Blowfish warning); headless Chromium screenshots of every page type at 1440px plus 390-900px; dropdown, search, phone menu, card hover, scrolled header; no horizontal scroll and no script errors; after the deploy, the live pages, stylesheet, 404 page and MCC pictures. Not tested: real phones, Safari, Firefox. |
+| 2026-12-29 | (this commit) | Cinematic redesign, palette and fonts unchanged: accretion-disk hero, large type, 72rem column, video posters, repo rows (new on home), About photo banner, frameless video cards; header/content misalignment between 768 and 852px fixed (Blowfish's `md` is 853px, not 768px). Tested: local production build with Hugo 0.151.0 (61 pages, the one Blowfish warning); headless Chromium at 390, 820, 900, 1440 and 2200px, no horizontal scroll, no script errors from the site's code; hero at 60 fps on tars; reduced motion; phone menu. Not tested: real phones, Safari, Firefox. |

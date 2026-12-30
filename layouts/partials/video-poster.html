@@ -1,0 +1,8 @@
+{{- /* Home page video poster: the picture fills the card, date and title sit on it. Opens YouTube. */ -}}
+<a class="poster" href="https://www.youtube.com/watch?v={{ .Params.youtube_id }}" target="_blank" rel="noopener">
+  {{ partial "video-thumb.html" . }}
+  <span class="poster-body">
+    <span class="when">{{ .Date.Format "Jan 2, 2006" }}</span>
+    <span class="poster-title">{{ .Title }}</span>
+  </span>
+</a>

@@ -1,0 +1,12 @@
+{{- /* One repo as a wide row (home + /resources/). Context: a repo page. The name's link covers the row. */ -}}
+<article class="repo-row">
+  <h3 class="repo-row-name"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <div class="repo-row-body">
+    {{ with .Description }}<p class="repo-desc">{{ . }}</p>{{ end }}
+    {{ with .Params.tech }}<div class="pills">{{ range . }}<span class="pill">{{ . }}</span>{{ end }}</div>{{ end }}
+  </div>
+  <div class="repo-row-side mono">
+    {{ with .Params.folders }}<span>{{ len . }} folders</span>{{ end }}
+    {{ with .Params.github_url }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
+  </div>
+</article>

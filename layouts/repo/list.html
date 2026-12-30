@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="page page-narrow">
+<div class="page">
   {{ with .Parent }}{{ if ne .Kind "home" }}<a class="back mono" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}{{ end }}
   <header class="single-head repo-head">
     <p class="single-meta mono">Repository</p>
@@ -14,7 +14,7 @@
   </header>
   {{ with .Content }}<div class="prose-interstellar page-intro">{{ . }}</div>{{ end }}
   {{ with .Params.folders }}
-  <p class="section-head">Contents</p>
+  <header class="section-title"><h2>Contents</h2><span class="mono">{{ len . }} folders</span></header>
   <div class="grid grid-folders">
     {{ range . }}
     {{- $external := hasPrefix .url "http" -}}

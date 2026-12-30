@@ -7,18 +7,6 @@
     </div>
   </header>
   {{ with .Content }}<div class="prose-interstellar page-intro">{{ . }}</div>{{ end }}
-  <div class="grid grid-repos">
-    {{ range .Sections }}
-    <article class="card repo-card">
-      <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.folders }}<span class="count">{{ len . }} folders</span>{{ end }}</h2>
-      {{ with .Description }}<p class="repo-desc">{{ . }}</p>{{ end }}
-      {{ with .Params.tech }}<div class="pills">{{ range . }}<span class="pill">{{ . }}</span>{{ end }}</div>{{ end }}
-      <div class="card-foot mono">
-        <a href="{{ .RelPermalink }}">Details →</a>
-        {{ with .Params.github_url }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
-      </div>
-    </article>
-    {{ end }}
-  </div>
+  <div class="repo-rows">{{ range .Sections }}{{ partial "repo-row.html" . }}{{ end }}</div>
 </div>
 {{ end }}

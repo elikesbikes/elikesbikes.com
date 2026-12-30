@@ -1,9 +1,13 @@
 {{ define "main" }}
-<div class="page page-narrow">
+<div class="page">
   <section class="about-hero">
-    {{ partial "profile-image.html" (dict "size" 128 "alt" site.Params.author.name) }}
-    <div>
-      <h1 class="page-title">{{ site.Params.author.name }}</h1>
+    {{- with resources.Get "images/profile.jpg" }}
+    {{- $s := .Resize "1000x webp q80" }}{{ $l := .Resize "2200x webp q80" }}
+    <img class="about-photo" src="{{ $l.RelPermalink }}" srcset="{{ $s.RelPermalink }} 1000w, {{ $l.RelPermalink }} 2200w" sizes="100vw"
+         width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ site.Params.author.name }} in a white helmet and cycling glasses" decoding="async">
+    {{- end }}
+    <div class="about-intro">
+      <h1 class="hero-name">{{ site.Params.author.name }}</h1>
       {{ partial "headline.html" . }}
       <p class="page-sub mono">Mexico / USA</p>
     </div>
@@ -11,20 +15,20 @@
 
   <div class="about-sections">
     <section>
-      <p class="section-head">Who I am</p>
+      <h2 class="section-head">Who I am</h2>
       <div class="about-text">
         <p>I'm Emmanuel — a homelab enthusiast and tech content creator who spends his recovery rides thinking about infrastructure. My background is in IT and DevOps, and I run a fully self-hosted lab at home covering everything from network automation to smart home integrations.</p>
       </div>
     </section>
     <section>
-      <p class="section-head">What I do</p>
+      <h2 class="section-head">What I do</h2>
       <div class="about-text">
         <p>Through my YouTube channel, I break down complex homelab and tech topics into practical, easy-to-follow content. Whether it's setting up Proxmox, building Docker stacks, or automating your home — I document the real process, mistakes included.</p>
         <p>Everything I build and learn gets versioned in my GitHub repos so others can follow along or use it as a starting point.</p>
       </div>
     </section>
     <section>
-      <p class="section-head">When I'm not in the lab</p>
+      <h2 class="section-head">When I'm not in the lab</h2>
       <div class="about-text">
         <p>I'm on the bike. Cycling is my reset — I track everything on TrainerRoad and try to stay consistent even when the homelab pulls me back inside.</p>
       </div>
@@ -33,7 +37,7 @@
   </div>
 
   <section class="about-find">
-    <p class="section-head">Find me</p>
+    <header class="section-title"><h2>Find me</h2></header>
     {{ partial "social-links.html" (dict "variant" "cards") }}
   </section>
 </div>

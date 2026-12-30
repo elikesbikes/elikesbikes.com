@@ -1,22 +1,32 @@
 {{ define "main" }}
 {{- $videos := where site.RegularPages "Section" "videos" -}}
-{{- $repos := 0 }}{{ with site.GetPage "/resources" }}{{ $repos = len .Sections }}{{ end -}}
 <div class="page page-home">
 
   <section class="hero">
-    {{ partial "profile-image.html" (dict "size" 168 "alt" site.Params.author.name) }}
-    <h1 class="hero-name">{{ site.Params.author.name }}</h1>
-    {{ partial "headline.html" . }}
-    <p class="hero-stats mono">
-      <a href="/videos/"><span class="num">{{ len $videos }}</span> videos</a><span class="dot">·</span><a href="/resources/"><span class="num">{{ $repos }}</span> repos</a>
-    </p>
-    {{ with .Content }}<div class="hero-bio prose-interstellar">{{ . }}</div>{{ end }}
-    {{ partial "social-links.html" (dict "variant" "chips") }}
+    <div class="hero-text">
+      <h1 class="hero-name">{{ site.Params.author.name }}</h1>
+      {{ partial "headline.html" . }}
+      {{ with .Content }}<div class="hero-bio prose-interstellar">{{ . }}</div>{{ end }}
+      {{ partial "social-links.html" (dict "variant" "chips") }}
+    </div>
+    <div class="hero-orbit">
+      <div class="orbit-core">{{ partial "profile-image.html" (dict "size" 264 "alt" site.Params.author.name) }}</div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <header class="section-title">
+      <h2>Latest videos</h2>
+      <a class="mono" href="/videos/">All {{ len $videos }} videos →</a>
+    </header>
+    <div class="grid grid-posters">
+      {{ range first 3 $videos.ByDate.Reverse }}{{ partial "video-poster.html" . }}{{ end }}
+    </div>
   </section>
 
   {{ with .Params.recent_project }}
   <section class="home-section">
-    <p class="section-head">Recent project</p>
+    <header class="section-title"><h2>Recent project</h2></header>
     <article class="card project-card">
       {{ with .thumbnail }}
       <a class="project-thumb" href="{{ $.Params.recent_project.url }}" target="_blank" rel="noopener">
@@ -24,31 +34,31 @@
       </a>
       {{ end }}
       <div class="project-body">
-        <div class="project-row">
-          {{ with .icons }}
-          <span class="project-icons">
-            {{ range . }}<img src="{{ .url }}" alt="{{ .name }}" title="{{ .name }}" width="20" height="20">{{ end }}
-          </span>
-          <span class="vsep"></span>
-          {{ end }}
-          <a class="project-name" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
-        </div>
+        {{ with .icons }}
+        <span class="project-icons">
+          {{ range . }}<img src="{{ .url }}" alt="{{ .name }}" title="{{ .name }}" width="24" height="24">{{ end }}
+        </span>
+        {{ end }}
+        <h3 class="project-name"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></h3>
         <p class="project-desc">{{ .description }}</p>
-        <p class="btn-row"><a class="btn btn-sm btn-accent" href="{{ .url }}" target="_blank" rel="noopener">
-          {{ partial "brand-icon.html" (dict "name" "github" "color" "currentColor" "size" 12) }} View on GitHub ↗
+        <p class="btn-row"><a class="btn btn-accent" href="{{ .url }}" target="_blank" rel="noopener">
+          {{ partial "brand-icon.html" (dict "name" "github" "color" "currentColor" "size" 14) }} View on GitHub ↗
         </a></p>
       </div>
     </article>
   </section>
   {{ end }}
 
+  {{ with site.GetPage "/resources" }}
   <section class="home-section">
-    <p class="section-head">Latest videos</p>
-    <div class="grid grid-videos">
-      {{ range first 3 $videos.ByDate.Reverse }}{{ partial "video-card.html" . }}{{ end }}
-    </div>
-    <p class="more mono"><a href="/videos/">All videos →</a></p>
+    <header class="section-title">
+      <h2>{{ .Title }}</h2>
+      <a class="mono" href="{{ .RelPermalink }}">All resources →</a>
+    </header>
+    <div class="repo-rows">{{ range .Sections }}{{ partial "repo-row.html" . }}{{ end }}</div>
   </section>
+  {{ end }}
 
 </div>
+{{ with resources.Get "js/orbit.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
 {{ end }}
