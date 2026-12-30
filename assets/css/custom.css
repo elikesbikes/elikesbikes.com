@@ -209,7 +209,7 @@ a.pill:hover { color: var(--accent); border-color: var(--accent-dim); background
 .hero-text { position: relative; z-index: 1; }
 .hero-orbit { position: relative; z-index: 1; display: grid; place-items: center; }
 .orbit-core {
-  position: relative; width: 264px; aspect-ratio: 1; border-radius: 50%;
+  position: relative; width: clamp(170px, 19vw, 264px); aspect-ratio: 1; border-radius: 50%;
   box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px #ffdca6, 0 0 22px 5px rgba(var(--glow), 0.6), 0 0 90px 12px rgba(var(--glow), 0.32);
 }
 .orbit-core .avatar { width: 100%; height: 100%; }
